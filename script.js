@@ -7,10 +7,34 @@ function formatarValor(valor) {
     return "R$ " + valor.toFixed(2).replace(".", ",");
 }
 
-function adicionarNaTela(gasto) {
+/*function adicionarNaTela(gasto) {
     const item = document.createElement("li");
     item.textContent = `${gasto.descricao} - ${formatarValor(gasto.valor)} (${gasto.categoria})`;
     lista.appendChild(item);
+}*/
+
+function renderizar() {
+    lista.innerHTML = '';
+    gastos.forEach(function (gasto, index) {
+        const item = document.createElement("li");
+
+        const texto = document.createElement("span");
+        texto.textContent = `${gasto.descricao} - ${formatarValor(gasto.valor)} (${gasto.categoria})`;
+        
+
+        document.createElement("button");
+        const botaoExcluir = document.createElement("button");
+        botaoExcluir.textContent = "Excluir";
+        botaoExcluir.classList.add("excluir");
+        botaoExcluir.addEventListener("click", function () {
+            gastos.splice(index, 1);
+            renderizar();
+        });
+        item.appendChild(texto);
+        item.appendChild(botaoExcluir);
+        lista.appendChild(item);
+    });
+    atualizarTotal();
 }
 
 function atualizarTotal() {
@@ -57,7 +81,8 @@ form.addEventListener("submit", function (evento) {
     const gasto = { descricao, valor, categoria };
 
     gastos.push(gasto);
-    atualizarTotal();
-    adicionarNaTela(gasto);
+    /*atualizarTotal();
+    adicionarNaTela(gasto);*/
+    renderizar();
     form.reset();
 });

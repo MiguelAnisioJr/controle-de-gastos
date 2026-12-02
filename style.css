@@ -1,12 +1,17 @@
+:root {
+    --cor-principal: royalblue;
+    --cor-perigo: crimson;
+}
+
 h1 {
     text-align: center;
-    color: blue;
+    color: var(--cor-principal);
     padding: 10px;
 }
 
 h2 {
     text-align: center;
-    color: lightblue;
+    color: var(--cor-principal);
     padding: 10px;
 }
 
@@ -15,7 +20,6 @@ label {
     margin-bottom: 5px;
     font-weight: bold;
     color: black;
-
 }
 
 main {
@@ -23,7 +27,7 @@ main {
     flex-direction: row;
     justify-content: center;
     align-items: flex-start;
-    gap: 6px;
+    gap: 32px;
 }
 
 main section {
@@ -37,14 +41,7 @@ section {
 }
 
 main section:last-child {
-    flex: 2;
-}
-
-@media (max-width: 700px) {
-    main {
-        flex-direction: column;
-        align-items: center;
-    }
+    flex: 1;
 }
 
 form input,
@@ -55,6 +52,8 @@ form select {
     border: 1px solid #ccc;
     border-radius: 8px;
     outline: none;
+    font-size: 1rem;
+    font-family: inherit;
 }
 
 form input:focus,
@@ -65,14 +64,43 @@ form select:focus {
 form {
     display: flex;
     flex-direction: column;
-    width: 500px;
+    width: min(100%, 500px);
 }
 
 button {
-    background-color: blue;
+    background-color: var(--cor-principal);
     color: white;
     padding: 10px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
+}
+
+button.excluir {
+    background-color: var(--cor-perigo);
+    padding: 6px 12px;
+}
+
+#lista-gastos {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+#lista-gastos li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+/*Regras de responsividade*/
+
+@media (max-width: 700px) {
+    main {
+        flex-direction: column;
+        align-items: center;
+    }
 }
