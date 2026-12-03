@@ -20,7 +20,7 @@ Aplicação web para registrar e acompanhar gastos pessoais, feita como projeto 
 
 ## Como executar
 1. Clone o repositório:
-   `git clone https://github.com/SEU-USUARIO/controle-de-gastos.git`
+   `git clone https://github.com/MiguelAnisioJr/controle-de-gastos.git`
 2. Abra a pasta no VS Code.
 3. Abra o `index.html` no navegador (ou use a extensão Live Server).
 
