@@ -24,8 +24,8 @@ Aplicação web para registrar e acompanhar gastos pessoais, feita como projeto 
 - [x] Estrutura HTML e estilo com CSS
 - [x] Adicionar gastos pela tela com JavaScript
 - [x] Total e máscara de valor
-- [ ] Botão para excluir gastos
-- [ ] Salvar os dados com localStorage
+- [x] Botão para excluir gastos
+- [x] Salvar os dados com localStorage
 - [ ] Filtro por categoria e mês
 - [ ] Migrar para React
 - [ ] API própria com banco de dados
