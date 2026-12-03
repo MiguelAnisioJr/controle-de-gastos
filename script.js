@@ -1,7 +1,6 @@
 const form = document.querySelector("form");
 const lista = document.querySelector("#lista-gastos");
 const inputValor = document.querySelector("#valor");
-const gastos = carregarGastos();
 
 const rotulos = {
     alimentacao: "Alimentação",
@@ -9,6 +8,16 @@ const rotulos = {
     lazer: "Lazer",
     outros: "Outros",
 };
+
+function carregarGastos() {
+    try {
+        return JSON.parse(localStorage.getItem("gastos")) || [];
+    } catch (erro) {
+        return [];
+    }
+}
+
+const gastos = carregarGastos();
 
 function formatarValor(valor) {
     return "R$ " + valor.toFixed(2).replace(".", ",");
@@ -27,8 +36,7 @@ function renderizar() {
         botaoExcluir.classList.add("excluir");
         botaoExcluir.addEventListener("click", function () {
             gastos.splice(index, 1);
-            renderizar();
-            salvarGastos();
+            atualizar();
         });
         item.appendChild(texto);
         item.appendChild(botaoExcluir);
@@ -50,18 +58,15 @@ function calcularTotal(gastos) {
     return total;
 }
 
-function carregarGastos() {
-    try {
-        return JSON.parse(localStorage.getItem("gastos")) || [];
-    } catch (erro) {
-        return [];
-    }
-}
-
 function salvarGastos() {
     localStorage.setItem("gastos", JSON.stringify(gastos));
 }
 
+
+function atualizar() {
+    salvarGastos();
+    renderizar();
+}
 
 inputValor.addEventListener('input', function (e) {
     // 1. Remove tudo que não for número
@@ -86,7 +91,12 @@ inputValor.addEventListener('input', function (e) {
 form.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
-    const descricao = document.querySelector("#descricao").value;
+    const descricao = document.querySelector("#descricao").value.trim();
+    if (descricao === "") {
+        alert("Informe uma descrição.");
+        return;
+    }
+
     const valor = Number(document.querySelector("#valor").value.replace(/\./g, "").replace(",", "."));
     if (valor <= 0) {
         alert("Informe um valor maior que zero.");
@@ -97,10 +107,7 @@ form.addEventListener("submit", function (evento) {
     const gasto = { descricao, valor, categoria };
 
     gastos.push(gasto);
-    salvarGastos();
-    /*atualizarTotal();
-    adicionarNaTela(gasto);*/
-    renderizar();
+    atualizar();
     form.reset();
 });
 

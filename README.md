@@ -1,5 +1,9 @@
 # Controle de Gastos
 
+<p align="center">
+  <img src="img/screenshot.png" alt="Tela do Controle de Gastos" width="700">
+</p>
+
 Aplicação web para registrar e acompanhar gastos pessoais, feita como projeto de estudo em desenvolvimento web.
 
 ## Funcionalidades
