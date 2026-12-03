@@ -1,17 +1,18 @@
 const form = document.querySelector("form");
 const lista = document.querySelector("#lista-gastos");
 const inputValor = document.querySelector("#valor");
-const gastos = [];
+const gastos = carregarGastos();
+
+const rotulos = {
+    alimentacao: "Alimentação",
+    transporte: "Transporte",
+    lazer: "Lazer",
+    outros: "Outros",
+};
 
 function formatarValor(valor) {
     return "R$ " + valor.toFixed(2).replace(".", ",");
 }
-
-/*function adicionarNaTela(gasto) {
-    const item = document.createElement("li");
-    item.textContent = `${gasto.descricao} - ${formatarValor(gasto.valor)} (${gasto.categoria})`;
-    lista.appendChild(item);
-}*/
 
 function renderizar() {
     lista.innerHTML = '';
@@ -19,16 +20,15 @@ function renderizar() {
         const item = document.createElement("li");
 
         const texto = document.createElement("span");
-        texto.textContent = `${gasto.descricao} - ${formatarValor(gasto.valor)} (${gasto.categoria})`;
-        
+        texto.textContent = `${gasto.descricao} - ${formatarValor(gasto.valor)} (${rotulos[gasto.categoria]})`;
 
-        document.createElement("button");
         const botaoExcluir = document.createElement("button");
         botaoExcluir.textContent = "Excluir";
         botaoExcluir.classList.add("excluir");
         botaoExcluir.addEventListener("click", function () {
             gastos.splice(index, 1);
             renderizar();
+            salvarGastos();
         });
         item.appendChild(texto);
         item.appendChild(botaoExcluir);
@@ -48,6 +48,18 @@ function calcularTotal(gastos) {
         total += gasto.valor;
     }
     return total;
+}
+
+function carregarGastos() {
+    try {
+        return JSON.parse(localStorage.getItem("gastos")) || [];
+    } catch (erro) {
+        return [];
+    }
+}
+
+function salvarGastos() {
+    localStorage.setItem("gastos", JSON.stringify(gastos));
 }
 
 
@@ -76,13 +88,20 @@ form.addEventListener("submit", function (evento) {
 
     const descricao = document.querySelector("#descricao").value;
     const valor = Number(document.querySelector("#valor").value.replace(/\./g, "").replace(",", "."));
+    if (valor <= 0) {
+        alert("Informe um valor maior que zero.");
+        return;
+    }
     const categoria = document.querySelector("#categoria").value;
 
     const gasto = { descricao, valor, categoria };
 
     gastos.push(gasto);
+    salvarGastos();
     /*atualizarTotal();
     adicionarNaTela(gasto);*/
     renderizar();
     form.reset();
 });
+
+renderizar();
