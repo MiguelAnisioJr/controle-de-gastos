@@ -18,7 +18,7 @@
             <form>
                 <label for="descricao">Descrição:</label>
                 <input type="text" id="descricao" placeholder="Ex: Mercado" required>
-                
+
                 <label for="valor">Valor (R$)</label>
                 <input type="text" id="valor" inputmode="numeric" placeholder="0,00" required>
 
@@ -35,6 +35,14 @@
         </section>
         <section>
             <h2>Meus gastos</h2>
+            <label for="filtro">Filtrar por categoria:</label>
+            <select id="filtro">
+                <option value="todas">Todas</option>
+                <option value="alimentacao">Alimentação</option>
+                <option value="transporte">Transporte</option>
+                <option value="lazer">Lazer</option>
+                <option value="outros">Outros</option>
+            </select>
             <ul id="lista-gastos">
             </ul>
             <p id="total">Total: R$ 0,00</p>

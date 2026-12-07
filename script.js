@@ -1,6 +1,7 @@
 const form = document.querySelector("form");
 const lista = document.querySelector("#lista-gastos");
 const inputValor = document.querySelector("#valor");
+const filtro = document.querySelector("#filtro");
 
 const rotulos = {
     alimentacao: "Alimentação",
@@ -8,6 +9,8 @@ const rotulos = {
     lazer: "Lazer",
     outros: "Outros",
 };
+
+filtro.addEventListener("change", renderizar);
 
 function carregarGastos() {
     try {
@@ -24,8 +27,13 @@ function formatarValor(valor) {
 }
 
 function renderizar() {
+    const categoriaEscolhida = filtro.value;
+    let visiveis = gastos;
+    if (categoriaEscolhida !== "todas") {
+        visiveis = gastos.filter(gasto => gasto.categoria === categoriaEscolhida);  
+    }
     lista.innerHTML = '';
-    gastos.forEach(function (gasto, index) {
+    visiveis.forEach(function (gasto) {
         const item = document.createElement("li");
 
         const texto = document.createElement("span");
@@ -35,18 +43,18 @@ function renderizar() {
         botaoExcluir.textContent = "Excluir";
         botaoExcluir.classList.add("excluir");
         botaoExcluir.addEventListener("click", function () {
-            gastos.splice(index, 1);
+            gastos.splice(gastos.indexOf(gasto), 1);
             atualizar();
         });
         item.appendChild(texto);
         item.appendChild(botaoExcluir);
         lista.appendChild(item);
     });
-    atualizarTotal();
+    atualizarTotal(visiveis);
 }
 
-function atualizarTotal() {
-    const total = calcularTotal(gastos);
+function atualizarTotal(visiveis) {
+    const total = calcularTotal(visiveis);
     document.querySelector("#total").textContent = `Total: ${formatarValor(total)}`;
 }
 
