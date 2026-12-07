@@ -3,6 +3,7 @@ const form = document.querySelector("form");
 const lista = document.querySelector("#lista-gastos");
 const inputValor = document.querySelector("#valor");
 const filtro = document.querySelector("#filtro");
+const filtroMes = document.querySelector("#filtro-mes");
 function carregarGastos() {
     try {
         return JSON.parse(localStorage.getItem("gastos")) || [];
@@ -25,23 +26,30 @@ function formatarValor(valor) {
 }
 
 function renderizar() {
-    const categoriaEscolhida = filtro.value;
     lista.innerHTML = '';
     let visiveis = gastos;
+
+    const categoriaEscolhida = filtro.value;
     if (categoriaEscolhida !== "todas") {
         visiveis = gastos.filter(gasto => gasto.categoria === categoriaEscolhida);
     }
+
+    const mesEscolhido = filtroMes.value;
+    if (mesEscolhido !== "") {
+        visiveis = visiveis.filter(gasto => gasto.data && gasto.data.startsWith(mesEscolhido));
+    }
+
     if (visiveis.length === 0) {
         const vazio = document.createElement("li");
         vazio.textContent = "Nenhum gasto encontrado.";
         lista.appendChild(vazio);
     }
+
     visiveis.forEach(function (gasto) {
         const item = document.createElement("li");
-
+        const dataFormatada = gasto.data ? gasto.data.split("-").reverse().join("/") : "sem data";
         const texto = document.createElement("span");
-        texto.textContent = `${gasto.descricao} - ${formatarValor(gasto.valor)} (${rotulos[gasto.categoria]})`;
-
+        texto.textContent = `${gasto.descricao} - ${formatarValor(gasto.valor)} (${rotulos[gasto.categoria]}) - ${dataFormatada}`;
         const botaoExcluir = document.createElement("button");
         botaoExcluir.textContent = "Excluir";
         botaoExcluir.classList.add("excluir");
@@ -54,6 +62,13 @@ function renderizar() {
         lista.appendChild(item);
     });
     atualizarTotal(visiveis);
+}
+
+function hojeLocal() {
+    const agora = new Date();
+    const mes = String(agora.getMonth() + 1).padStart(2, "0");
+    const dia = String(agora.getDate()).padStart(2, "0");
+    return `${agora.getFullYear()}-${mes}-${dia}`;
 }
 
 function atualizarTotal(visiveis) {
@@ -82,7 +97,8 @@ function atualizar() {
 //-------------------------EVENTOS--------------------------
 
 filtro.addEventListener("change", renderizar);
-
+document.querySelector("#data").value = hojeLocal();
+filtroMes.addEventListener("change", renderizar);
 inputValor.addEventListener('input', function (e) {
     // 1. Remove tudo que não for número
     let valor = e.target.value.replace(/\D/g, '');
@@ -118,13 +134,15 @@ form.addEventListener("submit", function (evento) {
         return;
     }
     const categoria = document.querySelector("#categoria").value;
+    const data = document.querySelector("#data").value;
 
-    const gasto = { descricao, valor, categoria };
+    const gasto = { descricao, valor, categoria, data };
 
     gastos.push(gasto);
     filtro.value = "todas";
     atualizar();
     form.reset();
+    document.querySelector("#data").value = hojeLocal();
 });
 
 renderizar();
