@@ -3,16 +3,17 @@
     --cor-perigo: crimson;
 }
 
-h1 {
+h1,
+h2 {
     text-align: center;
     color: var(--cor-principal);
     padding: 10px;
 }
 
-h2 {
-    text-align: center;
-    color: var(--cor-principal);
-    padding: 10px;
+
+body {
+    font-family: system-ui, sans-serif;
+    padding: 16px;
 }
 
 label {
@@ -40,25 +41,29 @@ section {
     align-items: center;
 }
 
-main section:last-child {
-    flex: 1;
-}
+
 
 form input,
 form select {
-
     padding: 8px;
     margin-bottom: 10px;
     border: 1px solid #ccc;
     border-radius: 8px;
     outline: none;
+}
+
+form input,
+form select,
+button {
     font-size: 1rem;
     font-family: inherit;
 }
 
+
+
 form input:focus,
 form select:focus {
-    border-color: blue;
+    border-color: var(--cor-principal);
 }
 
 form {
@@ -87,6 +92,14 @@ button.excluir {
     width: 100%;
 }
 
+#filtro {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
 #lista-gastos li {
     display: flex;
     justify-content: space-between;
@@ -102,5 +115,9 @@ button.excluir {
     main {
         flex-direction: column;
         align-items: center;
+    }
+
+    main section {
+        width: 100%;
     }
 }

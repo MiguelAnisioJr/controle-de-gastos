@@ -1,17 +1,8 @@
+//-------------------------VARIÁVEIS-------------------------
 const form = document.querySelector("form");
 const lista = document.querySelector("#lista-gastos");
 const inputValor = document.querySelector("#valor");
 const filtro = document.querySelector("#filtro");
-
-const rotulos = {
-    alimentacao: "Alimentação",
-    transporte: "Transporte",
-    lazer: "Lazer",
-    outros: "Outros",
-};
-
-filtro.addEventListener("change", renderizar);
-
 function carregarGastos() {
     try {
         return JSON.parse(localStorage.getItem("gastos")) || [];
@@ -19,8 +10,15 @@ function carregarGastos() {
         return [];
     }
 }
-
 const gastos = carregarGastos();
+const rotulos = {
+    alimentacao: "Alimentação",
+    transporte: "Transporte",
+    lazer: "Lazer",
+    outros: "Outros",
+};
+
+//-------------------------FUNÇÕES--------------------------
 
 function formatarValor(valor) {
     return "R$ " + valor.toFixed(2).replace(".", ",");
@@ -28,11 +26,16 @@ function formatarValor(valor) {
 
 function renderizar() {
     const categoriaEscolhida = filtro.value;
+    lista.innerHTML = '';
     let visiveis = gastos;
     if (categoriaEscolhida !== "todas") {
-        visiveis = gastos.filter(gasto => gasto.categoria === categoriaEscolhida);  
+        visiveis = gastos.filter(gasto => gasto.categoria === categoriaEscolhida);
     }
-    lista.innerHTML = '';
+    if (visiveis.length === 0) {
+        const vazio = document.createElement("li");
+        vazio.textContent = "Nenhum gasto encontrado.";
+        lista.appendChild(vazio);
+    }
     visiveis.forEach(function (gasto) {
         const item = document.createElement("li");
 
@@ -76,6 +79,10 @@ function atualizar() {
     renderizar();
 }
 
+//-------------------------EVENTOS--------------------------
+
+filtro.addEventListener("change", renderizar);
+
 inputValor.addEventListener('input', function (e) {
     // 1. Remove tudo que não for número
     let valor = e.target.value.replace(/\D/g, '');
@@ -115,6 +122,7 @@ form.addEventListener("submit", function (evento) {
     const gasto = { descricao, valor, categoria };
 
     gastos.push(gasto);
+    filtro.value = "todas";
     atualizar();
     form.reset();
 });
